@@ -433,5 +433,46 @@ $wgArticleCountMethod = 'any';
 #Add a call to enableSemantics() to the end of the "LocalSettings.php" file. 
 enableSemantics( 'wikifavelas.com.br' );
 
-# Colocar em modo manutenção (somente leitura)
+#Desabilita criação de contas via API
+$wgAPIModules['createaccount'] = 'ApiDisabled';
+
+# Modo "avarento": páginas de consulta pesadas servem resultados em cache. Requer cron diário: php maintenance/run.php updateSpecialPages
+$wgMiserMode = true;
+
+# Define limite de tempo para consultas pesadas
+$wgMaxExecutionTimeForExpensiveQueries = 5000; // milissegundos
+
+# Habilita extensão de proteção contra scraping bots
+wfLoadExtension( 'CrawlerProtection' );
+
+# Protege páginas com consultas pesadas
+$wgCrawlerProtectedSpecialPages = [
+	'recentchangeslinked', // Especial:Mudanças_relacionadas
+	'whatlinkshere',       // Especial:Páginas_afluentes
+	'mobilediff',
+	'recentchanges',       // Especial:Mudanças_recentes
+	'contributions',       // Especial:Contribuições
+	'log',                 // Especial:Registro
+];
+
+# Bloqueia Histórico (action=history) para usuários não autenticados
+$wgCrawlerProtectedActions = [ 'history' ];
+
+# NÃO bloquear "Link permanente" e "Citar esta página"
+$wgCrawlerProtectionProtectRevisions = false;
+
+# Bloqueia URLs com "target=" sem "title=" (formato do scraper) para usuários não autenticados
+$wgCrawlerProtectedQueryParams = [ 'target' ];
+
+# Bloqueia o feed de mudanças da API e o RSS de Mudanças recentes para usuários não autenticados
+$wgCrawlerProtectedApiModules = [ 'feedrecentchanges' ];
+
+# Define texto para páginas bloqueadas
+$wgCrawlerProtectionRawDenial = true;
+$wgCrawlerProtectionRawDenialText = '403 Proibido. Esta página está disponível apenas para usuários autenticados. Entre na sua conta em https://wikifavelas.com.br/index.php/Especial:Autenticar-se';
+
+# Libera IPs/Faixa de bloqueios acima
+// $wgCrawlerProtectionAllowedIPs = [ '200.0.0.0/24' ];
+
+# Coloca em modo manutenção (somente leitura)
 // $wgReadOnly = 'Estamos realizando manutenção no sistema. Você poderá voltar a editar';
