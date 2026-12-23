@@ -351,10 +351,21 @@ $wgEnotifWatchlist = true;
 
 # The permissions
 $wgGroupPermissions['*']['edit'] = true;
-# Ativar para Oficinas
-$wgGroupPermissions['*']['noratelimit'] = true;
-# Limite de criação de contas por IP
-$wgAccountCreationThrottle = 40;
+
+# Ativar para oficinas - libera limites de criação de contas e edição
+# $wgGroupPermissions['*']['noratelimit'] = true;
+
+# Limite de criação de contas por IP, por dia
+$wgAccountCreationThrottle = 10;
+
+# Restringe edição de espaços técnicos apenas a administradores
+$wgNamespaceProtection[NS_TEMPLATE] = [ 'editprotected' ]; // Predefinição:
+$wgNamespaceProtection[828] = [ 'editprotected' ];         // Módulo: (Scribunto)
+$wgNamespaceProtection[106] = [ 'editprotected' ];         // Form: (PageForms)
+$wgNamespaceProtection[102] = [ 'editprotected' ];         // Propriedade: (SMW)
+$wgNamespaceProtection[108] = [ 'editprotected' ];         // Conceito: (SMW)
+$wgNamespaceProtection[112] = [ 'editprotected' ];         // smw/schema: (SMW)
+$wgNamespaceProtection[420] = [ 'editprotected' ];         // GeoJson: (Kartographer/JsonConfig)
 
 # Configuracoes do UserExport
 $wgGroupPermissions['sysop']['userexport'] = true;
